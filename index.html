@@ -66,13 +66,12 @@
         <p id="booking-info"></p>
         <form id="booking-form">
           <label>Full name <input type="text" id="b-name" required></label>
-          <label>M-Pesa phone number <input type="tel" id="b-phone" required pattern="0[17][0-9]{8}" placeholder="07xxxxxxxx"></label>
+          <label>Phone number <input type="tel" id="b-phone" required pattern="0[17][0-9]{8}" placeholder="07xxxxxxxx"></label>
           <label>Departure time <select id="b-time" required></select></label>
           <label>Seats <input type="number" id="b-seats" min="1" max="14" value="1" required></label>
-          <button type="submit" id="b-pay">Pay with M-Pesa</button>
+          <button type="submit">Confirm booking</button>
           <button type="button" id="b-cancel" class="secondary">Cancel</button>
         </form>
-        <p id="pay-status" class="pay-status" aria-live="polite" hidden></p>
         <div id="confirmation" class="confirmation" hidden></div>
       </section>
 
@@ -90,7 +89,7 @@
 
       <section id="help">
         <h3>Help</h3>
-        <p>Search for a town or sacco, use the filters to narrow the list, then press Book on a matatu. Payment is by M-Pesa: enter your number, press Pay with M-Pesa, then enter your PIN on the prompt. Fares and times are for the school project demo only.</p>
+        <p>Search for a town or sacco, use the filters to narrow the list, then press Book on a matatu. Fares and times are for the school project demo only.</p>
       </section>
     </main>
   </div>
