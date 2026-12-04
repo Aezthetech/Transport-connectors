@@ -1,4 +1,4 @@
-// Sample data for the project. Replace with your real saccos, fares and times.
+
 const matatus = [
   { id: 1,  sacco: "2NK Sacco",       to: "Nyeri",    fare: 700,  type: "Manual",   times: ["06:00", "09:00", "13:00", "17:00"] },
   { id: 2,  sacco: "North Rift",      to: "Nyeri",    fare: 800,  type: "Electric", times: ["07:30", "12:30", "18:00"] },
@@ -10,6 +10,20 @@ const matatus = [
   { id: 8,  sacco: "North Rift",      to: "Eldoret",  fare: 1200, type: "Electric", times: ["07:00", "13:00", "20:00"] },
   { id: 9,  sacco: "2NK Sacco",       to: "Eldoret",  fare: 1000, type: "Manual",   times: ["06:30", "21:00"] },
   { id: 10, sacco: "North Rift",      to: "Kitale",   fare: 1300, type: "Manual",   times: ["06:00", "19:00"] }
+];
+
+// Photos for the slideshow. Each file must be in the images folder and match the name exactly
+// (capital letters count on GitHub Pages).
+const photos = [
+  { file: "2nk mat 1.webp",         alt: "2NK matatu" },
+  { file: "2nk mat 2.webp",         alt: "2NK matatu on the road" },
+  { file: "2nk mat 3.webp",         alt: "2NK matatu at the stage" },
+  { file: "Nanyuki Cab mat 1.webp", alt: "Nanyuki Cab matatu" },
+  { file: "Nanyuki cab mat 2.webp", alt: "Nanyuki Cab matatu on the road" },
+  { file: "north rift mat 1.webp",  alt: "North Rift matatu" },
+  { file: "north rifft mat 2.webp", alt: "North Rift matatu on the road" },
+  { file: "north rift mat 3.webp",  alt: "North Rift matatu at the stage" },
+  { file: "2nk lorry.webp",         alt: "2NK courier lorry" }
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -151,3 +165,60 @@ $("clear").addEventListener("click", () => {
 });
 
 render();
+
+// ----- Photo slideshow -----
+function initSlideshow() {
+  const box = $("slideshow");
+  const track = $("slides");
+  const dotBox = $("dots");
+  let index = 0;
+  let timer = null;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  photos.forEach((p, i) => {
+    const img = document.createElement("img");
+    img.src = "images/" + encodeURIComponent(p.file);
+    img.alt = p.alt;
+    if (i > 0) img.loading = "lazy";
+    track.appendChild(img);
+
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.setAttribute("aria-label", "Show photo " + (i + 1));
+    dot.addEventListener("click", () => { show(i); restart(); });
+    dotBox.appendChild(dot);
+  });
+
+  function show(i) {
+    index = (i + photos.length) % photos.length;
+    track.style.transform = "translateX(-" + index * 100 + "%)";
+    Array.from(dotBox.children).forEach((d, n) => {
+      d.classList.toggle("active", n === index);
+      if (n === index) d.setAttribute("aria-current", "true");
+      else d.removeAttribute("aria-current");
+    });
+  }
+
+  function start() {
+    if (reduceMotion || timer) return;
+    timer = setInterval(() => show(index + 1), 4000);
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+  }
+  function restart() { stop(); start(); }
+
+  $("slide-prev").addEventListener("click", () => { show(index - 1); restart(); });
+  $("slide-next").addEventListener("click", () => { show(index + 1); restart(); });
+  box.addEventListener("mouseenter", stop);
+  box.addEventListener("mouseleave", start);
+  box.addEventListener("focusin", stop);
+  box.addEventListener("focusout", start);
+
+  show(0);
+  start();
+}
+
+initSlideshow();

@@ -25,7 +25,12 @@
     </nav>
 
     <main>
-      <img class="banner" src="images/2nk%20mat%201.webp" alt="2NK matatu">
+      <div class="slideshow" id="slideshow" role="region" aria-roledescription="carousel" aria-label="Matatu photos">
+        <div class="slides" id="slides"></div>
+        <button type="button" class="slide-btn prev" id="slide-prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="slide-btn next" id="slide-next" aria-label="Next photo">&#8250;</button>
+        <div class="dots" id="dots"></div>
+      </div>
 
       <section id="routes">
         <h3>Routes from Nairobi</h3>
