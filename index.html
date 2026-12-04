@@ -1,20 +1,100 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Travel connectors</title>
-        <link rel ="stylesheet" href ="style.css">
-    </head>
-    <body>
-        <h1>Book your travel ticket !</h1>
-        <h2>Home</h2>
-        <header class="siteheader">
-            <input class="Search" type="text" placeholder="Search for matatus">
-            <div class="layout">
-                <nav>
-                    <p> Menu :</p>
-                    <a href="#"Book ticket(s)></a>
-                    <a href="#"Route></a>
-                    <a href="#"Help></a>
-                </nav>
-    </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Connectors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="siteheader" id="home">
+    <h1>Book your travel ticket!</h1>
+    <h2>Home</h2>
+    <p>Our services:<br>Transport and courier services</p>
+    <input class="search" id="search" type="text" placeholder="Search for matatus (e.g. Nyeri or 2NK)" aria-label="Search for matatus">
+  </header>
+
+  <div class="layout">
+    <nav>
+      <p>Menu:</p>
+      <a href="#routes">Book ticket(s)</a>
+      <a href="#routes">Routes</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#help">Help</a>
+    </nav>
+
+    <main>
+      <img class="banner" src="images/2nk%20mat%201.webp" alt="2NK matatu">
+
+      <section id="routes">
+        <h3>Routes from Nairobi</h3>
+
+        <div class="filters">
+          <label>Time
+            <select id="filter-time">
+              <option value="">Any time</option>
+              <option value="Morning">Morning (before 12:00)</option>
+              <option value="Afternoon">Afternoon (12:00 - 16:59)</option>
+              <option value="Evening">Evening (17:00 and later)</option>
+            </select>
+          </label>
+          <label>Fare
+            <select id="filter-fare">
+              <option value="">Any fare</option>
+              <option value="500">Up to KES 500</option>
+              <option value="800">Up to KES 800</option>
+              <option value="1200">Up to KES 1,200</option>
+            </select>
+          </label>
+          <label>Bus type
+            <select id="filter-type">
+              <option value="">Manual or electric</option>
+              <option value="Manual">Manual</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </label>
+          <button type="button" id="clear">Clear filters</button>
+        </div>
+
+        <p id="count" class="count" aria-live="polite"></p>
+        <div id="results"></div>
+      </section>
+
+      <section id="booking" hidden>
+        <h3>Book a ticket</h3>
+        <p id="booking-info"></p>
+        <form id="booking-form">
+          <label>Full name <input type="text" id="b-name" required></label>
+          <label>M-Pesa phone number <input type="tel" id="b-phone" required pattern="0[17][0-9]{8}" placeholder="07xxxxxxxx"></label>
+          <label>Departure time <select id="b-time" required></select></label>
+          <label>Seats <input type="number" id="b-seats" min="1" max="14" value="1" required></label>
+          <button type="submit" id="b-pay">Pay with M-Pesa</button>
+          <button type="button" id="b-cancel" class="secondary">Cancel</button>
+        </form>
+        <p id="pay-status" class="pay-status" aria-live="polite" hidden></p>
+        <div id="confirmation" class="confirmation" hidden></div>
+      </section>
+
+      <section id="contacts">
+        <h3>Contacts</h3>
+        <ul>
+          <li>Head office: Main, Nyeri</li>
+          <li>Karatina office</li>
+          <li>Thika office</li>
+          <li>Nairobi office: Tea Room</li>
+          <li>Eldoret office</li>
+          <li>Nakuru office</li>
+        </ul>
+      </section>
+
+      <section id="help">
+        <h3>Help</h3>
+        <p>Search for a town or sacco, use the filters to narrow the list, then press Book on a matatu. Payment is by M-Pesa: enter your number, press Pay with M-Pesa, then enter your PIN on the prompt. Fares and times are for the school project demo only.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
